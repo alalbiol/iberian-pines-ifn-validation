@@ -31,11 +31,9 @@ Five species are represented: *Pinus pinaster* (separate Atlantic and Mediterran
 | Evaluation | Starting information | Reference | Distributed test plots |
 |---|---|---|---:|
 | Age-only | Species, stand age, default site quality and density | IFN standing biomass | 364 across six cases |
-| Measured-tree forecast | IFN3 tree list | IFN4 standing biomass | 1,393 across five cases |
+| Measured-tree forecast | IFN3 tree list | IFN4 standing biomass | 1,471 across six cases |
 
-Atlantic *P. pinaster* is included in the age-only evaluation; the five measured-tree cases comprise Mediterranean *P. pinaster* and the four other species.
-
-Forecasts from measured trees reduce RMSE from approximately 29–43 to 19–25 Mg ha⁻¹ compared with assuming no biomass change. Age-only forecasts transfer much less consistently. Inventory biomass is calculated using allometric equations: these comparisons evaluate the growth and aggregation chain, not an independent measurement of the allometry itself. The study does not validate planting-to-harvest trajectories.
+Forecasts from measured trees reduce RMSE from approximately 29–56 to 19–32 Mg ha⁻¹ compared with assuming no biomass change. Most of this gain is also achieved by a constant-growth reference (IFN3 biomass plus the mean annual biomass gain of the fitting provinces); following individual trees improves on it in three of the six cases. The remaining error is largely regional. Age-only forecasts transfer much less consistently. Inventory biomass is calculated using allometric equations: these comparisons evaluate the growth and aggregation chain, not an independent measurement of the allometry itself. The study does not validate planting-to-harvest trajectories.
 
 ## Quick start: reproduce metrics and figures
 
@@ -94,7 +92,12 @@ The downloader retrieves and extracts **42 databases**: 19 IFN4 files covering 2
 
 Use `--list` to inspect sources, or `--verify-only` to check files already present. The full inventory-analysis workflow additionally needs `mdbtools`; see [REPRODUCING.md](REPRODUCING.md). `MDB_EXPORT` can override the `mdb-export` executable.
 
-Release v1.0.0 is available as EOTDL dataset version 1. The provenance file records the original project snapshot and per-file hashes. Neither a publication DOI nor a repository archive DOI has been assigned here.
+Release v1.1.0 is available as EOTDL dataset version 2, and v1.0.0 as version 1. The provenance file records the original project snapshot and per-file hashes. Neither a publication DOI nor a repository archive DOI has been assigned here.
+
+## Version history
+
+- **v1.1.0** (December 2026): adds the measured-tree evaluation for Atlantic *P. pinaster* (Galicia; fitting in A Coruña and Lugo, testing in Ourense and Pontevedra) and the constant-growth reference for all six measured-tree cases (`pred_constant_growth` column; `analysis/evaluate_constant_growth.py`, `analysis/evaluate_atlantic_pinaster_measured.py`). Figures 1, 3 and 4 now show six cases. No previously released forecast changed.
+- **v1.0.0** (November 2026): initial release.
 
 ## Citation and reuse
 

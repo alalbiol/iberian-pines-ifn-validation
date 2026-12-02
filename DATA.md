@@ -34,6 +34,7 @@ The tables in `analysis/results/plot_level/` contain one row per held-out plot a
 | `case`, `plot_id`, `province_code` | Case and plot identifiers |
 | `years` | Interval between inventory measurements |
 | `agb3` | IFN3 biomass, also the no-change reference forecast |
+| `pred_constant_growth` | Constant-growth reference: `agb3` plus the fitting-province mean annual biomass gain multiplied by `years` |
 | `pred_no_entry` | Forecast without adding trees entering the measured set |
 | `pred_total` | Forecast including the entry component |
 | `agb4` | IFN4 reference biomass |

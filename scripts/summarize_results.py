@@ -29,7 +29,9 @@ def main():
     OUT.mkdir(exist_ok=True)
     jobs = [('age_only', 'observed', {'default': 'default', 'measured_inputs': 'measured_inputs',
                                      'fit_median_reference': 'reference'}),
-            ('measured_tree', 'agb4', {'no_change': 'agb3', 'without_entry': 'pred_no_entry',
+            ('measured_tree', 'agb4', {'no_change': 'agb3',
+                                      'constant_growth': 'pred_constant_growth',
+                                      'without_entry': 'pred_no_entry',
                                       'with_entry': 'pred_total'})]
     for name, observed, predictions in jobs:
         frame = pd.read_csv(DATA / f'{name}_forecasts.csv', dtype={'plot_id': str, 'province_code': str})

@@ -481,5 +481,33 @@
       "packaged_sha256": "8f98593047303e92e59be972aee758ca50061e913a4c0e197d1923baea2f7ca7"
     }
   ],
-  "packaging_update": "2026-11-13: Standalone layout uses analysis/ and models/. Imports, reproduction, and raw-inventory export verified after relocation."
+  "packaging_update": "2026-11-13: Standalone layout uses analysis/ and models/. Imports, reproduction, and raw-inventory export verified after relocation.",
+  "v1_1_0_update": {
+    "date": "2026-12-02",
+    "source_commit": "9f74200deb9c9dcc00ab254db317cd01137ec288",
+    "working_tree_edits_included": true,
+    "adaptations": "Same as the original snapshot: models/ import path and IFN_DATA_ROOT inventory paths; docstring run instructions point to REPRODUCING.md. Scientific calculations unchanged.",
+    "files": [
+      {
+        "path": "analysis/evaluate_constant_growth.py",
+        "source_sha256": "d5715c35b6a477e91aaea156daad5924173a069bd8e1f1f31d56e0736c745b36",
+        "packaged_sha256": "9f98552e01f15abcf78d07a6f6497df77378ef980da33b51597e51708d837bdf"
+      },
+      {
+        "path": "analysis/evaluate_atlantic_pinaster_measured.py",
+        "source_sha256": "3ede349206e94dbee2840d4fee08b4c104d43827f3ce89001bff125958226638",
+        "packaged_sha256": "962073e3f14545c4c1b54acf8073025c3bdd01768d944d0d6d6ae73d122c3ab6"
+      },
+      {
+        "path": "analysis/export_plot_level.py",
+        "source_sha256": "4da31b2bbbd9fa119e7c05ac9c0a002ae3848fb9a601810aa4ad001d684de94d",
+        "packaged_sha256": "4a38c1bfad3252c9353bc54bdbc3048ede2c99541898541f3f75882fef952e8e"
+      },
+      {
+        "path": "analysis/figures/make_figures.py",
+        "source_sha256": "2cedfe0b2250e923d332330eb9fa732dcdc6d5b27fa32332f767deaaf8b8251b",
+        "packaged_sha256": "9b084c69ce361a20ce60f08b1b2e759375e84fc75a58a85b3c8db5b15cb4604c"
+      }
+    ]
+  }
 }

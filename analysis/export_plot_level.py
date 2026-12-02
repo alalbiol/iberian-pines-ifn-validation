@@ -65,6 +65,31 @@ def measured_tree_mediterranean() -> pd.DataFrame:
         "agb4": held.agb4_mg_ha})
 
 
+def measured_tree_atlantic() -> pd.DataFrame:
+    """Read the held-out plots written by evaluate_atlantic_pinaster_measured.py."""
+    held = pd.read_csv(HERE / "results" / "atlantic_pinaster_measured" / "plots_primary.csv",
+                       dtype={"province_code": str})
+    return pd.DataFrame({
+        "case": "Pinus pinaster (Atlantic)", "plot_id": held.plot_id,
+        "province_code": held.province_code, "years": held.years, "agb3": held.agb3,
+        "pred_no_entry": held.old_pred, "pred_total": held.full, "agb4": held.agb4})
+
+
+def add_constant_growth(measured: pd.DataFrame) -> pd.DataFrame:
+    """Constant-growth reference: IFN3 AGB plus the fit-province mean annual gain.
+
+    Gains come from evaluate_constant_growth.py (five cases) and
+    evaluate_atlantic_pinaster_measured.py (Atlantic P. pinaster).
+    """
+    import json
+    gain = pd.read_csv(HERE / "results" / "constant_growth" / "params.csv").set_index("case").g
+    atlantic = json.loads((HERE / "results" / "atlantic_pinaster_measured" / "primary.json").read_text())
+    gain["Pinus pinaster (Atlantic)"] = atlantic["references"]["g_mg_ha_year"]
+    if not set(measured.case) <= set(gain.index):
+        raise RuntimeError("Missing constant-growth gain for a measured-tree case")
+    return measured.assign(pred_constant_growth=measured.agb3 + measured.case.map(gain)*measured.years)
+
+
 def age_only_other_pines() -> pd.DataFrame:
     import evaluate_other_pine_stands as mod
     original, frames = mod.metrics, {}
@@ -140,8 +165,10 @@ def young_mediterranean_reference() -> dict:
 
 if __name__ == "__main__":
     import json
-    measured = pd.concat([measured_tree_mediterranean(), measured_tree_other_pines()],
+    measured = pd.concat([measured_tree_atlantic(), measured_tree_mediterranean(),
+                          measured_tree_other_pines()],
                          ignore_index=True)
+    measured = add_constant_growth(measured)
     measured.to_csv(OUT / "measured_tree_forecasts.csv", index=False)
     age = pd.concat([age_only_galicia(), age_only_mediterranean(), age_only_other_pines()],
                     ignore_index=True)

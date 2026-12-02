@@ -47,7 +47,7 @@ LABEL = {"Pinus pinaster (Atlantic)": "P. pinaster, Atlantic",
          "Pinus halepensis": "P. halepensis", "Pinus nigra": "P. nigra"}
 FIT_AGE = {CASES[0]: ("15", "27"), CASES[1]: ("28", "37"), CASES[2]: ("27",),
            CASES[3]: ("06",), CASES[4]: ("02", "16"), CASES[5]: ("25",)}
-FIT_TREE = {CASES[1]: ("28", "37"), CASES[2]: ("25", "28"), CASES[3]: ("06", "28"),
+FIT_TREE = {CASES[0]: ("15", "27"), CASES[1]: ("28", "37"), CASES[2]: ("25", "28"), CASES[3]: ("06", "28"),
             CASES[4]: ("02", "08"), CASES[5]: ("16", "25")}
 
 
@@ -164,39 +164,41 @@ def figure_age_only(age):
 
 
 def figure_measured_tree(tree):
-    fig, axes = panel_grid(5)
-    for ax, case in zip(axes, CASES[1:]):
+    fig, axes = panel_grid(6)
+    for ax, case in zip(axes, CASES):
         g = tree[tree.case == case]
-        hi = 400
+        hi = 450
         ax.plot([0, hi], [0, hi], color=AXIS, linewidth=0.8, zorder=1)
         ax.scatter(g.agb4, g.agb3, s=7, color=MUTED, alpha=0.45, linewidth=0, zorder=2)
         ax.scatter(g.agb4, g.pred_total, s=7, color=BLUE, alpha=0.7, linewidth=0, zorder=3)
         ax.set(xlim=(0, hi), ylim=(0, hi), xticks=[0, 100, 200, 300, 400],
                yticks=[0, 100, 200, 300, 400])
+        ax.minorticks_off()
         ax.set_aspect("equal")
         ax.set_title(italic(LABEL[case]), loc="left", pad=4)
         ax.text(0.97, 0.05, f"n = {len(g)}\nRMSE {rmse(g.pred_total - g.agb4):.1f}\n"
                 f"no change {rmse(g.agb3 - g.agb4):.1f}", transform=ax.transAxes,
                 ha="right", va="bottom", fontsize=7, color=INK2, linespacing=1.3)
+    for ax in axes[3:]:
         ax.set_xlabel("Observed biomass at IFN4 (Mg ha$^{-1}$)")
-    for ax in axes[:5:3]:
+    for ax in axes[::3]:
         ax.set_ylabel("Forecast biomass at IFN4 (Mg ha$^{-1}$)")
-    axes[5].legend(handles=[
+    fig.legend(handles=[
         Line2D([], [], marker="o", linestyle="", color=BLUE, markersize=4.5,
                label="Forecast from the IFN3 tree list"),
         Line2D([], [], marker="o", linestyle="", color=MUTED, markersize=4.5,
                label="No change (biomass at IFN3)"),
         Line2D([], [], color=AXIS, linewidth=0.8, label="Forecast = observed")],
-        loc="center left", frameon=False, labelspacing=0.9)
-    fig.subplots_adjust(left=0.07, right=0.99, top=0.95, bottom=0.09, wspace=0.18, hspace=0.42)
+        loc="lower center", ncol=3, frameon=False, columnspacing=1.8)
+    fig.subplots_adjust(left=0.07, right=0.99, top=0.95, bottom=0.14, wspace=0.18, hspace=0.32)
     save(fig, "fig3_measured_tree")
 
 
 def figure_bias_map(spain, tree):
-    fig, axes = plt.subplots(1, 5, figsize=(W, 2.1))
+    fig, axes = plt.subplots(1, 6, figsize=(W, 2.0))
     cmap = mpl.colors.LinearSegmentedColormap.from_list("bias", [ORANGE, NEUTRAL, BLUE])
     norm = mpl.colors.Normalize(-30, 30)
-    for ax, case in zip(axes, CASES[1:]):
+    for ax, case in zip(axes, CASES):
         base_map(ax, spain)
         g = tree[tree.case == case].assign(error=lambda d: d.pred_total - d.agb4)
         by = g.groupby("ine").error.agg(["size", "mean"])

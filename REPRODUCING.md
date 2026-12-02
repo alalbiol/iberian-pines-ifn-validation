@@ -69,6 +69,11 @@ python models/ifn3_ifn4_pairs.py
 # Rebuild the four-other-pine age-screen table used by the evaluation.
 python analysis/audit_other_pines.py
 
+# Atlantic P. pinaster measured-tree test and the constant-growth references
+# (their outputs are read by the plot export).
+python analysis/evaluate_atlantic_pinaster_measured.py
+python analysis/evaluate_constant_growth.py
+
 # Recompute held-out plot forecasts, using the original evaluation functions.
 python analysis/export_plot_level.py
 

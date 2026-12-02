@@ -1,0 +1,209 @@
+{
+  "flat_height": false,
+  "tree_level": {
+    "fit_trees": 4895,
+    "fit_plots": 505,
+    "heldout_trees": 5330,
+    "heldout_plots": 539,
+    "dbh_parameters": [
+      -0.6806455054961631,
+      0.22207503977061346,
+      -0.2454553893317162
+    ],
+    "height_parameters": [
+      -0.9839500789490072,
+      -0.7842641278447346,
+      0.14224644265692718,
+      -0.07838759248140721
+    ],
+    "flat_dbh_rate": 0.543709483793517,
+    "flat_height_rate": 0.2872450233472597,
+    "diameter": {
+      "model": {
+        "trees": 5330,
+        "plots": 539,
+        "bias": -0.075,
+        "mae": 2.948,
+        "rmse": 3.853
+      },
+      "constant_rate": {
+        "trees": 5330,
+        "plots": 539,
+        "bias": -0.143,
+        "mae": 3.036,
+        "rmse": 3.944
+      },
+      "no_growth": {
+        "trees": 5330,
+        "plots": 539,
+        "bias": -6.197,
+        "mae": 6.23,
+        "rmse": 7.347
+      }
+    },
+    "height": {
+      "model": {
+        "trees": 5330,
+        "plots": 539,
+        "bias": 0.014,
+        "mae": 1.966,
+        "rmse": 2.549
+      },
+      "constant_rate": {
+        "trees": 5330,
+        "plots": 539,
+        "bias": 0.209,
+        "mae": 2.095,
+        "rmse": 2.698
+      },
+      "no_growth": {
+        "trees": 5330,
+        "plots": 539,
+        "bias": -2.99,
+        "mae": 3.298,
+        "rmse": 4.023
+      }
+    }
+  },
+  "dbh_residual_mean_cm": -0.0645415297583676,
+  "dbh_residual_sd_cm": 3.787531188656006,
+  "inventory_summary": {
+    "fit_plots": 49,
+    "heldout_plots": 78,
+    "heldout_interval_years": [
+      10.85,
+      11.3
+    ],
+    "fit_annual_natural_hazard": 0.020916872776797872,
+    "fit_annual_new_tree_agb_mg_ha": 2.2789657478245853,
+    "heldout_by_province": {
+      "32": 48,
+      "36": 30
+    },
+    "heldout_mean_new_tree_agb_mg_ha": 30.997,
+    "heldout_total_rmse_gain_over_initial_95pct": [
+      21.165,
+      26.498
+    ],
+    "heldout_ingrowth_rmse_gain_over_cohort_95pct": [
+      17.696,
+      21.068
+    ],
+    "heldout_old_cohort": {
+      "forecast": {
+        "plots": 78,
+        "bias_mg_ha": -13.303,
+        "mae_mg_ha": 14.481,
+        "rmse_mg_ha": 18.252
+      },
+      "initial_agb": {
+        "plots": 78,
+        "bias_mg_ha": -18.085,
+        "mae_mg_ha": 19.458,
+        "rmse_mg_ha": 23.882
+      }
+    },
+    "heldout_total": {
+      "forecast_with_fit_mean_entry": {
+        "plots": 78,
+        "bias_mg_ha": -18.994,
+        "mae_mg_ha": 23.988,
+        "rmse_mg_ha": 31.656
+      },
+      "cohort_only": {
+        "plots": 78,
+        "bias_mg_ha": -44.3,
+        "mae_mg_ha": 44.58,
+        "rmse_mg_ha": 51.037
+      },
+      "initial_agb": {
+        "plots": 78,
+        "bias_mg_ha": -49.082,
+        "mae_mg_ha": 49.379,
+        "rmse_mg_ha": 55.496
+      }
+    },
+    "heldout_supplied_cut_scenario": {
+      "plots": 114,
+      "forecast_old_cohort": {
+        "plots": 114,
+        "bias_mg_ha": -11.989,
+        "mae_mg_ha": 13.991,
+        "rmse_mg_ha": 17.741
+      },
+      "initial_less_cut": {
+        "plots": 114,
+        "bias_mg_ha": -14.917,
+        "mae_mg_ha": 17.383,
+        "rmse_mg_ha": 21.741
+      }
+    }
+  },
+  "references": {
+    "g_mg_ha_year": 3.285606418001892,
+    "r_per_year": 0.03905011599042815,
+    "fit_plots": 49
+  },
+  "stand": {
+    "no_change": {
+      "bias": -49.08160228955008,
+      "rmse": 55.495772309555264,
+      "mae": 49.378602924090515,
+      "median_ae": 45.730134555067
+    },
+    "const_abs": {
+      "bias": -12.597929696668542,
+      "rmse": 28.782952421413597,
+      "mae": 21.671762191160116,
+      "median_ae": 15.926262699423496
+    },
+    "const_rel": {
+      "bias": -6.231185377682004,
+      "rmse": 37.945631820303866,
+      "mae": 31.59478003289163,
+      "median_ae": 24.97569987253283
+    },
+    "no_entry": {
+      "bias": -44.299965118913306,
+      "rmse": 51.03665676953775,
+      "mae": 44.58049053144153,
+      "median_ae": 41.36239829751124
+    },
+    "full": {
+      "bias": -18.99412211274235,
+      "rmse": 31.65592521584975,
+      "mae": 23.988069612177483,
+      "median_ae": 17.647290163609576
+    }
+  },
+  "gain_full_over": {
+    "no_change": [
+      21.207449363208983,
+      26.82064231961638
+    ],
+    "const_abs": [
+      -4.924941780059239,
+      -0.6733957950550817
+    ],
+    "const_rel": [
+      -0.8409629257286528,
+      12.88682551317717
+    ],
+    "no_entry": [
+      17.73449617551741,
+      21.02953687644195
+    ]
+  },
+  "province_bias": {
+    "32": {
+      "n": 48,
+      "bias_full": -17.86,
+      "bias_const_abs": -12.4
+    },
+    "36": {
+      "n": 30,
+      "bias_full": -20.8,
+      "bias_const_abs": -12.92
+    }
+  }
+}

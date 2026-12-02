@@ -1,7 +1,7 @@
 # Asset 1: Iberian pine inventory-validation package
 
 This is a **dataset entry with accompanying reproduction code**, named
-`iberian-pines-ifn-validation`. It contains 364 age-only and 1,393 measured-tree
+`iberian-pines-ifn-validation`. It contains 364 age-only and 1,471 measured-tree
 held-out forecasts, supporting results, fitted model code, and four research figures.
 The root README carries EOTDL YAML metadata and the human-readable description.
 The dataset licence is CC BY 4.0; the code and software documentation use MIT.

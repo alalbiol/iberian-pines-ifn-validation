@@ -1,0 +1,13 @@
+{
+  "dataset_name": "iberian-pines-ifn-validation",
+  "dataset_id": "6af6fa28dbc0af5e134f7df8",
+  "eotdl_version": 2,
+  "github_commit": "4e16ec6ebee87848e467583e5ac194f566ee6a48",
+  "github_tag": "v1.1.0",
+  "manifest_sha256": "b8f45b27dc8051c93872f3884af66700d7dc01d5d7bf454049b97103a8387309",
+  "payload_files": 125,
+  "verification": "All 126 uploaded files (125 payload + release-manifest.json) match the SHA-1 checksums in EOTDL catalog.v2.parquet; snapshot reproduction passed in a fresh Python 3.11.15 environment.",
+  "github_release_url": "https://github.com/alalbiol/iberian-pines-ifn-validation/releases/tag/v1.1.0",
+  "eotdl_url": "https://www.eotdl.com/datasets/iberian-pines-ifn-validation",
+  "verified_date": "2026-12-02"
+}

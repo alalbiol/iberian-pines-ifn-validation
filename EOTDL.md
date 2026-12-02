@@ -18,7 +18,7 @@ entry, and the held-out forecast tables should not be described as training data
 
 ## Published version
 
-GitHub release `v1.0.0` (commit `dc6d77f407f4e0273e15fac18acf86791cded1a6`) corresponds to EOTDL dataset version **1**. The uploaded manifest was downloaded from EOTDL and all 115 payload hashes matched that commit. See `provenance/releases/v1.0.0.json` for the permanent mapping. Changes on `main` after this tag are not part of the original upload.
+GitHub release `v1.1.0` (commit `4e16ec6ebee87848e467583e5ac194f566ee6a48`) corresponds to EOTDL dataset version **2**; all 125 payload files match the SHA-1 checksums in the EOTDL version-2 catalog. GitHub release `v1.0.0` (commit `dc6d77f407f4e0273e15fac18acf86791cded1a6`) corresponds to version **1** (115 payload files). See `provenance/releases/` for the permanent mappings. Changes on `main` after a tag are not part of that upload.
 
 ## Prepare and check locally
 
